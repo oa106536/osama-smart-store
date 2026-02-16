@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر  أسامة الإلكتروني الشامل | Osama علي</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #d4af37; --dark: #111827; }
+        body { font-family: 'Cairo', sans-serif; background-color: #f8f9fa; color: var(--dark); }
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200');
+            background-size: cover; background-position: center; height: 350px;
+            color: white; display: flex; align-items: center; justify-content: center; text-align: center;
+            border-bottom: 5px solid var(--gold);
+        }
+        .product-card {
+            background: white; border-radius: 15px; overflow: hidden;
+            transition: 0.3s; height: 100%; border: 1px solid #eee;
+        }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .product-img { height: 220px; object-fit: cover; width: 100%; }
+        .price-tag { color: var(--gold); font-weight: bold; font-size: 1.3rem; }
+        .buy-btn { background: var(--dark); color: white; width: 100%; border: none; padding: 10px; border-radius: 8px; transition: 0.3s; }
+        .buy-btn:hover { background: var(--gold); }
+        .cart-trigger { cursor: pointer; position: relative; }
+        .badge-count { position: absolute; top: -5px; right: -10px; font-size: 0.7rem; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand text-warning fw-bold" href="#">💎 متجر أسامة الإلكتروني الشامل </a>
+            <div class="d-flex align-items-center">
+                <div class="text-white me-4 cart-trigger" data-bs-toggle="modal" data-bs-target="#cartModal">
+                    🛒 السلة <span class="badge bg-warning text-dark badge-count" id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div>
+            <h1 class="display-4 fw-bold">فخامة الاختيار</h1>
+            <p class="fs-5">منتجات عالمية من اختيارك</p>
+        </div>
+    </header>
+
+    <div class="container my-5">
+        <div class="row g-4" id="products-grid">
+            </div>
+    </div>
+
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title">سلة المشتريات</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cart-items-list">
+                        </div>
+                    <div class="d-flex justify-content-between fw-bold border-top pt-3 mt-3">
+                        <span>الإجمالي:</span>
+                        <span id="cart-total" class="text-warning">0$</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-success w-100" onclick="sendToWhatsApp()">إتمام الطلب عبر واتساب ✅</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <p class="mb-1">جميع الحقوق محفوظة لمتجر  أسامة الإلكتروني الشامل © 2026</p>
+        <p class="text-warning small">تطوير: أسامة علي</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // مصفوفة المنتجات (14 منتج)
+        const products = [
+            { id: 1, name: "ساعة ملكية", price: 299, img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" },
+            { id: 2, name: "حقيبة جلدية", price: 210, img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400" },
+            { id: 3, name: "كاميرا احترافية", price: 540, img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400" },
+            { id: 4, name: "سماعة عازلة", price: 150, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" },
+            { id: 5, name: "نظارة شمسية", price: 85, img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400" },
+            { id: 6, name: "عطر فرنسي", price: 120, img: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=400" },
+            { id: 7, name: "حذاء رياضي", price: 95, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" },
+            { id: 8, name: "هاتف ذكي", price: 899, img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400" },
+            { id: 9, name: "خاتم ألماس", price: 1200, img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400" },
+            { id: 10, name: "ماك بوك برو", price: 1500, img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400" },
+            { id: 11, name: "قميص كلاسيك", price: 45, img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400" },
+            { id: 14, name: "لوحة مفاتيح", price: 70, img: "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?w=400" }
+        ];
+
+        let cart = [];
+
+        // عرض المنتجات في الصفحة
+        const grid = document.getElementById('products-grid');
+        products.forEach(p => {
+            grid.innerHTML += `
+                <div class="col-md-3">
+                    <div class="product-card">
+                        <img src="${p.img}" class="product-img">
+                        <div class="p-3 text-center">
+                            <h6>${p.name}</h6>
+                            <div class="price-tag mb-2">${p.price}$</div>
+                            <button onclick="addToCart(${p.id})" class="buy-btn">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push({...product, cartId: Date.now()}); // cartId للحذف الفريد
+            updateCart();
+        }
+
+        function removeFromCart(cartId) {
+            cart = cart.filter(item => item.cartId !== cartId);
+            updateCart();
+        }
+
+        function updateCart() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const list = document.getElementById('cart-items-list');
+            const totalEl = document.getElementById('cart-total');
+            
+            if(cart.length === 0) {
+                list.innerHTML = '<p class="text-center text-muted">السلة فارغة</p>';
+                totalEl.innerText = "0$";
+                return;
+            }
+
+            let total = 0;
+            list.innerHTML = cart.map(item => {
+                total += item.price;
+                return `
+                    <div class="d-flex justify-content-between align-items-center mb-2 border-bottom pb-2">
+                        <span>${item.name} (${item.price}$)</span>
+                        <button onclick="removeFromCart(${item.cartId})" class="btn btn-sm btn-danger">حذف</button>
+                    </div>
+                `;
+            }).join('');
+            totalEl.innerText = total + "$";
+        }
+
+        function sendToWhatsApp() {
+            if(cart.length === 0) return alert("السلة فارغة!");
+            
+            let message = "مرحباً، أود طلب المنتجات التالية:\n\n";
+            let total = 0;
+            cart.forEach((item, index) => {
+                message += `${index + 1}- ${item.name} : ${item.price}$\n`;
+                total += item.price;
+            });
+            message += `\n*الإجمالي: ${total}$*`;
+            message += `\n\nشكراً لك!`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/967782309178?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
